@@ -48,7 +48,7 @@ class puppet_infrastructure::packages_base (
   # Notify the 'update-package-lists' exec to run before installing packages
   Exec['update-package-lists'] ~> Package[$package_list]
 
-  package { [ 'supervisor' , 'cloud-init' ]: ensure => absent, }
+  package { [ 'cloud-init' ]: ensure => absent, }
 
   if $unattended_upgrades {
     if $os_family == 'Debian' {
